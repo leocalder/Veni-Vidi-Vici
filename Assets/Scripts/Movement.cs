@@ -15,6 +15,11 @@ public class Movement : MonoBehaviour
         rb2D.linearVelocity = inputVector * speed;
     }
 
+    public void ZeroVelocity()
+    {
+        rb2D.linearVelocity = Vector2.zero;
+    }
+
     public bool HasReached(Vector2 position)
     {
         float arriveDistance = 0.1f;

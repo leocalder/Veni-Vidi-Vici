@@ -35,7 +35,7 @@ public class RangedEnemy : Enemy
         movement = GetComponent<Movement>();
         rb2D = GetComponent<Rigidbody2D>();
 
-        currentState = State.WakingUp;
+        currentState = State.Dormant;
     }
 
     public override void WakeUp()
@@ -67,11 +67,12 @@ public class RangedEnemy : Enemy
             case State.Positioning:
                 if (!movement.HasReached(targetPosition))
                 {
-                    Vector2 direction = targetPosition - rb2D.position;
+                    Vector2 direction = (targetPosition - rb2D.position).normalized;
                     movement.Move(direction, moveSpeed);
                 }
                 else
                 {
+                    movement.ZeroVelocity();
                     ChangeState(State.Aiming);
                 }
                 break;

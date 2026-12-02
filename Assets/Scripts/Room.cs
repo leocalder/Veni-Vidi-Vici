@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 using static UnityEngine.EventSystems.EventTrigger;
 
@@ -7,13 +8,23 @@ using static UnityEngine.EventSystems.EventTrigger;
 // 3. Each room must align to the grid (20x11.25) so that the player can move between rooms seamlessly
 public class Room : MonoBehaviour
 {
-    [SerializeField] Enemy[] enemies;
+    Enemy[] enemies;
     [SerializeField] Transform cameraTarget;
+
+    void Awake()
+    {
+        enemies = GetComponentsInChildren<Enemy>();
+    }
 
     // Called when room is entered
     public void Enter()
     {
         cameraTarget.position = new Vector3(transform.position.x, transform.position.y, cameraTarget.position.z);
+
+        foreach (Enemy enemy in enemies)
+        {
+            enemy.WakeUp();
+        }
 
         Debug.Log("Entering room: " + gameObject.name);
     }
