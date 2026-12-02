@@ -18,6 +18,9 @@ public class RangedEnemy : Enemy
     [SerializeField] float moveSpeed = 2f;
     [SerializeField] Animator animator;
 
+    [SerializeField] Projectile projectilePrefab;
+
+    Collider2D playerCollider;
     Movement movement;
     Rigidbody2D rb2D;
     Room room;
@@ -35,6 +38,8 @@ public class RangedEnemy : Enemy
     {
         movement = GetComponent<Movement>();
         rb2D = GetComponent<Rigidbody2D>();
+
+        playerCollider = GameObject.FindGameObjectWithTag("Player").GetComponent<Collider2D>();
 
         currentState = State.Dormant;
     }
@@ -66,7 +71,7 @@ public class RangedEnemy : Enemy
                 }
 
             case State.Positioning:
-                if (!movement.HasReached(targetPosition))
+                if (!movement.HasReached(targetPosition) && timeInState < 3.5f)
                 {
                     Vector2 direction = (targetPosition - rb2D.position).normalized;
                     animator.SetBool("isMoving", true);
@@ -108,7 +113,12 @@ public class RangedEnemy : Enemy
     }
 
     void ShootProjectile()
-    {
+    {   
+        // Instantiate and initialise the projectile
+        Projectile projectile = Instantiate(projectilePrefab, transform.position, Quaternion.identity).GetComponent<Projectile>();
+
+        Vector2 directionToPlayer = (playerCollider.bounds.center - projectile.transform.position).normalized;
+        projectile.Initialise(directionToPlayer, 3f);
 
     }
 
@@ -136,7 +146,6 @@ public class RangedEnemy : Enemy
 
             case State.Recovering:
                 break;
-
         }
     }
 }

@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 90b2495b6ca6925408152d0682eb64e5
+guid: 7c8ea2304d82e3a498514f9f71d085da
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -102,7 +102,7 @@ ScriptedImporter:
     generateIndividualEvents: 1
     generateSpriteAtlas: 1
   importFileNodeState: 1
-  platformSettingsDirtyTick: 639318300072640229
+  platformSettingsDirtyTick: 639318458145368402
   textureAssetName: 
   singleSpriteImportData:
   - name: 
@@ -127,7 +127,7 @@ ScriptedImporter:
     tessellationDetail: 0
     uvTransform: {x: 0, y: 0}
   animatedSpriteImportData:
-  - name: Background
+  - name: Room_NS
     originalName: 
     pivot: {x: 0.5, y: 0.5}
     alignment: 9
@@ -139,7 +139,7 @@ ScriptedImporter:
       y: 4
       width: 320
       height: 180
-    spriteID: 6ec3366bf0056734893f16304c297fc6
+    spriteID: 097cb71518d4db3418cdf2ca9b17f432
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -153,17 +153,17 @@ ScriptedImporter:
   asepriteLayers:
   - layerIndex: 0
     uuid:
-      value0: 332801758
+      value0: 1879161633
       value1: 0
       value2: 0
       value3: 0
     guid: 0
-    name: Background
+    name: Room_NS
     layerFlags: 0
     layerType: 0
     blendMode: 0
     cells:
-    - name: Background
+    - name: Room_NS
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
@@ -171,7 +171,7 @@ ScriptedImporter:
         y: 0
         width: 320
         height: 180
-      spriteId: 6ec3366bf0056734893f16304c297fc6
+      spriteId: 097cb71518d4db3418cdf2ca9b17f432
     linkedCells: []
     tileCells: []
     tileSetIndex: 0
