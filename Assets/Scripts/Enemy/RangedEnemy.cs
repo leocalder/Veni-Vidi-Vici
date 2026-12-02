@@ -16,6 +16,7 @@ public class RangedEnemy : Enemy
 {
     [SerializeField] float moveRange = 5f;
     [SerializeField] float moveSpeed = 2f;
+    [SerializeField] Animator animator;
 
     Movement movement;
     Rigidbody2D rb2D;
@@ -68,11 +69,13 @@ public class RangedEnemy : Enemy
                 if (!movement.HasReached(targetPosition))
                 {
                     Vector2 direction = (targetPosition - rb2D.position).normalized;
+                    animator.SetBool("isMoving", true);
                     movement.Move(direction, moveSpeed);
                 }
                 else
                 {
                     movement.ZeroVelocity();
+                    animator.SetBool("isMoving", false);
                     ChangeState(State.Aiming);
                 }
                 break;
