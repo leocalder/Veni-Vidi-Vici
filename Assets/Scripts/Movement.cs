@@ -14,4 +14,18 @@ public class Movement : MonoBehaviour
     {
         rb2D.linearVelocity = inputVector * speed;
     }
+
+    public bool HasReached(Vector2 position)
+    {
+        float arriveDistance = 0.1f;
+
+        if (Vector2.Distance(rb2D.position, position) < arriveDistance)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
 }
