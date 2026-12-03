@@ -25,7 +25,11 @@ public class EnemyDeath : MonoBehaviour
         // Disable components
         GetComponent<Collider2D>().enabled = false;
         GetComponent<Rigidbody2D>().simulated = false;
-        GetComponent<RangedEnemy>().enabled = false;
+
+        if (TryGetComponent(out RangedEnemy rangedEnemy))
+        {
+            rangedEnemy.enabled = false;
+        }
 
         // Blood splatter
         Quaternion bloodRotation = Quaternion.LookRotation(Vector3.forward, attackDirection);

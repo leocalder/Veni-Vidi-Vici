@@ -51,6 +51,11 @@ public class RangedEnemy : Enemy
 
     void Update()
     {
+        if (animator == null)
+        {
+            return;
+        }
+
         timeInState += Time.deltaTime;
 
         switch (currentState)
@@ -105,7 +110,12 @@ public class RangedEnemy : Enemy
     }
 
     void ShootProjectile()
-    {   
+    {
+        if (projectilePrefab == null)
+        {
+            return;
+        }
+
         // Instantiate and initialise the projectile
         Projectile projectile = Instantiate(projectilePrefab, transform.position, Quaternion.identity).GetComponent<Projectile>();
 

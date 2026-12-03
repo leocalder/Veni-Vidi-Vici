@@ -3107,13 +3107,13 @@ Camera:
     serializedVersion: 2
     x: 0
     y: 0
-    width: 1
-    height: 1
+    width: 0.33333334
+    height: 0.44444445
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 5.625
+  orthographic size: 7.5
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -3160,7 +3160,7 @@ MonoBehaviour:
   m_AssetsPPU: 16
   m_RefResolutionX: 320
   m_RefResolutionY: 180
-  m_CropFrame: 0
+  m_CropFrame: 3
   m_GridSnapping: 2
   m_FilterMode: 0
   m_UpscaleRT: 0
@@ -8968,6 +8968,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -2253911629886400664, guid: 1df52dd4fc8c4e1458daaeef953927bc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2131771449}
+    - targetCorrespondingSourceObject: {fileID: -2253911629886400664, guid: 1df52dd4fc8c4e1458daaeef953927bc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2131771455}
   m_SourcePrefab: {fileID: -8435245712485981826, guid: 1df52dd4fc8c4e1458daaeef953927bc, type: 3}
 --- !u!1 &2131771448 stripped
 GameObject:
@@ -9081,6 +9084,22 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &2131771455
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2131771448}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a75118774bd00144ebb41ed4facada38, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RangedEnemy
+  moveRange: 0
+  moveSpeed: 0
+  animator: {fileID: 0}
+  projectilePrefab: {fileID: 0}
 --- !u!4 &2138581265 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 352539144735533824, guid: 558362539557d464eaca3615a004163b, type: 3}
