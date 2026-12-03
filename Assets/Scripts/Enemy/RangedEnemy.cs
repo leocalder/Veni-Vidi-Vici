@@ -59,11 +59,11 @@ public class RangedEnemy : Enemy
                 // Do nothing
                 break;
             case State.WakingUp:
-                ChangeState(State.Aiming);
+                ChangeState(State.Positioning);
                 break;
 
             case State.Positioning:
-                if (!movement.HasReached(targetPosition) && timeInState < 3.5f)
+                if (!movement.HasReached(targetPosition) && timeInState < 1.5f)
                 {
                     Vector2 direction = (targetPosition - rb2D.position).normalized;
                     animator.SetBool("isMoving", true);

@@ -12,6 +12,7 @@ public class Room : MonoBehaviour
     [SerializeField] Transform cameraTarget;
     [SerializeField] EdgeCollider2D lockBoundary;
     [SerializeField] Animator lockBoundaryVisualAnimator;
+    [SerializeField] Animator clearReveal;
 
     int deadEnemyCount = 0;
 
@@ -75,6 +76,11 @@ public class Room : MonoBehaviour
         {
             lockBoundary.gameObject.SetActive(false);
             lockBoundaryVisualAnimator.SetTrigger("FadeOut");
+
+            if (clearReveal != null)
+            {
+                clearReveal.SetTrigger("Reveal");
+            }
         }
     }
 }
