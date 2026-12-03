@@ -56,7 +56,7 @@ public class PlayerSlash : MonoBehaviour
         {
             if (hitEnemy.collider.gameObject.TryGetComponent<EnemyDeath>(out EnemyDeath enemyDeath))
             {
-                enemyDeath.Death();
+                enemyDeath.Death(lungeDirection);
             }
         }
 

@@ -135,6 +135,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDeath
   animator: {fileID: 549220181454595135}
+  bloodParticlesPrefab: {fileID: 8994814408922566044, guid: 6eeac9a9045dfd84fb234dd33e3b1b4d, type: 3}
+  bloodDecals:
+  - {fileID: 3626916397498700004, guid: 0b890b3022fb9cb419e7d1942992317a, type: 3}
+  - {fileID: 3626916397498700004, guid: 27b302d91e126fb4c9462ec18d126136, type: 3}
+  - {fileID: 3626916397498700004, guid: 7edcfc2d9cc19014e98c4882e43fb0bc, type: 3}
+  - {fileID: 3626916397498700004, guid: 7b8b11e7d594af8439d38a64dcd2ffe0, type: 3}
+  - {fileID: 3626916397498700004, guid: f87cb142663610349a3275b2aca2c5eb, type: 3}
+  - {fileID: 3626916397498700004, guid: 9c0f69f1ed881ef4c8a469307189fb9e, type: 3}
+  - {fileID: 3626916397498700004, guid: 7966cd83c20e0b848a830e2f6be332c4, type: 3}
+  - {fileID: 3626916397498700004, guid: 07d4c11cdd60d9e43a3abeb30130c585, type: 3}
+  - {fileID: 3626916397498700004, guid: 79b918a7bbe5e0046855cdba221f30cf, type: 3}
+  - {fileID: 3626916397498700004, guid: a456653bb41fc684d8e335b717dbd028, type: 3}
 --- !u!114 &2893486703803397214
 MonoBehaviour:
   m_ObjectHideFlags: 0

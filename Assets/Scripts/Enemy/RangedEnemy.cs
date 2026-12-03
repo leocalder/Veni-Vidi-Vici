@@ -59,7 +59,7 @@ public class RangedEnemy : Enemy
                 // Do nothing
                 break;
             case State.WakingUp:
-                float wakeUpLength = 2f;
+                float wakeUpLength = 1f;
                 if (timeInState < wakeUpLength)
                 {
                     break;
