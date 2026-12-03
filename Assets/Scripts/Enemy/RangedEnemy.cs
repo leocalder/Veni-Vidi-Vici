@@ -59,16 +59,8 @@ public class RangedEnemy : Enemy
                 // Do nothing
                 break;
             case State.WakingUp:
-                float wakeUpLength = 1f;
-                if (timeInState < wakeUpLength)
-                {
-                    break;
-                }
-                else
-                {
-                    ChangeState(State.Positioning);
-                    break;
-                }
+                ChangeState(State.Aiming);
+                break;
 
             case State.Positioning:
                 if (!movement.HasReached(targetPosition) && timeInState < 3.5f)
@@ -86,7 +78,7 @@ public class RangedEnemy : Enemy
                 break;
 
             case State.Aiming:
-                float aimingDuration = 0.6f;
+                float aimingDuration = Random.Range(0.3f, 0.6f);
                 if (timeInState < aimingDuration)
                 {
                     break;

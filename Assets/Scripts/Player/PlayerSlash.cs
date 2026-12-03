@@ -9,6 +9,7 @@ public class PlayerSlash : MonoBehaviour
     [SerializeField] LayerMask enemyLayer;
     [SerializeField] float slashCastRadius = 0.5f;
     [SerializeField] SlashTrail slashTrailPrefab; // Prefab for the slash effect
+    [SerializeField] AudioClip slashAudio;
 
     Rigidbody2D rb2D;
 
@@ -81,5 +82,8 @@ public class PlayerSlash : MonoBehaviour
         {
             playerAnimator.SetTrigger("lungeLeft");
         }
+
+        // Play slash audio
+        AudioManager.Instance.PlaySFX(slashAudio);
     }
 }

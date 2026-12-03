@@ -147,6 +147,7 @@ MonoBehaviour:
   - {fileID: 3626916397498700004, guid: 07d4c11cdd60d9e43a3abeb30130c585, type: 3}
   - {fileID: 3626916397498700004, guid: 79b918a7bbe5e0046855cdba221f30cf, type: 3}
   - {fileID: 3626916397498700004, guid: a456653bb41fc684d8e335b717dbd028, type: 3}
+  hitAudio: {fileID: 8300000, guid: e12f8a6b5974f7f4fa38ee5ef2632ef4, type: 3}
 --- !u!114 &2893486703803397214
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -10,10 +10,19 @@ public class Room : MonoBehaviour
 {
     Enemy[] enemies;
     [SerializeField] Transform cameraTarget;
+    [SerializeField] EdgeCollider2D lockBoundary;
+    [SerializeField] Animator lockBoundaryVisualAnimator;
+
+    int deadEnemyCount = 0;
 
     void Awake()
     {
         enemies = GetComponentsInChildren<Enemy>();
+    }
+
+    void Start()
+    {
+        lockBoundary.gameObject.SetActive(false);
     }
 
     // Called when room is entered
@@ -24,6 +33,12 @@ public class Room : MonoBehaviour
         foreach (Enemy enemy in enemies)
         {
             enemy.WakeUp();
+        }
+
+        if (deadEnemyCount != enemies.Length)
+        {
+            lockBoundaryVisualAnimator.SetTrigger("FadeIn");
+            lockBoundary.gameObject.SetActive(true);
         }
 
         Debug.Log("Entering room: " + gameObject.name);
@@ -50,5 +65,16 @@ public class Room : MonoBehaviour
         float newPointY = Mathf.Clamp(point.y, centre.y - halfHeight, centre.y + halfHeight);
 
         return new Vector2(newPointX, newPointY);
+    }
+
+    public void OnEnemyDied()
+    {
+        deadEnemyCount++;
+
+        if (deadEnemyCount == enemies.Length)
+        {
+            lockBoundary.gameObject.SetActive(false);
+            lockBoundaryVisualAnimator.SetTrigger("FadeOut");
+        }
     }
 }

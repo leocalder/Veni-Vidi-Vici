@@ -8,9 +8,20 @@ public class EnemyDeath : MonoBehaviour
     [SerializeField] Animator animator;
     [SerializeField] ParticleSystem bloodParticlesPrefab;
     [SerializeField] SpriteRenderer[] bloodDecals;
+    [SerializeField] AudioClip hitAudio;
+
+    Room room;
+
+    void Awake()
+    {
+        room = GetComponentInParent<Room>();
+    }
 
     public void Death(Vector2 attackDirection)
     {
+        // Let the room know
+        room.OnEnemyDied();
+
         // Disable components
         GetComponent<Collider2D>().enabled = false;
         GetComponent<Rigidbody2D>().simulated = false;
@@ -30,5 +41,8 @@ public class EnemyDeath : MonoBehaviour
 
         // Death animation
         animator.SetTrigger("Death");
+
+        // Play death audio
+        AudioManager.Instance.PlaySFX(hitAudio);
     }
 }
